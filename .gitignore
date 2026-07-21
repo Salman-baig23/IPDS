@@ -1,0 +1,40 @@
+# ==================================
+# 1. NODE.JS & NEXT.JS (Frontend)
+# ==================================
+node_modules/
+.next/
+out/
+build/
+dist/
+npm-debug.log*
+
+# ==================================
+# 2. PYTHON & ML (Backend)
+# ==================================
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# ==================================
+# 3. ENVIRONMENT & SECRETS (Boht Zaroori ⚠️)
+# ==================================
+.env
+.env.*
+!.env.example
+
+# ==================================
+# 4. CUSTOM FOLDERS (Scraping & Data)
+# ==================================
+chrome_profile*/
+chrome_profile/
+
+# ==================================
+# 5. OS & MISC
+# ==================================
+.DS_Store
+*.pem
+.vercel

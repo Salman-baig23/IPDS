@@ -1,0 +1,40 @@
+import { NextResponse } from "next/server";
+import connectDB from "../../../../lib/db";
+import Product from "../../../models/Product";
+import mongoose from "mongoose";
+
+export async function POST(req: Request) {
+    try {
+        await connectDB();
+
+        const body = await req.json();
+        const { productId, reviewId } = body;
+
+        console.log("DEBUG: Like Request for", { productId, reviewId });
+
+        if (!productId || !reviewId) {
+            return NextResponse.json({ success: false, error: "Missing IDs" }, { status: 400 });
+        }
+
+        // Validate IDs format
+        if (!mongoose.Types.ObjectId.isValid(productId) || !mongoose.Types.ObjectId.isValid(reviewId)) {
+            return NextResponse.json({ success: false, error: "Invalid ID Format" }, { status: 400 });
+        }
+
+        const result = await Product.updateOne(
+            { _id: productId, "realReviews._id": reviewId },
+            { $inc: { "realReviews.$.likes": 1 } }
+        );
+
+        if (result.matchedCount === 0) {
+            return NextResponse.json({ success: false, error: "Product or Review not found" }, { status: 404 });
+        }
+
+        return NextResponse.json({ success: true });
+
+    } catch (error: any) {
+        console.error("🔥 API CRASH ERROR:", error.message);
+       
+        return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    }
+}
